@@ -1,0 +1,63 @@
+# Hangman Game
+
+A simple command-line Hangman game written in Python. This was made as part of a Python game development project, with the aim of practising core programming concepts like functions, loops, and input validation.
+
+---
+
+## How to Play
+
+The game will randomly select a word from a built-in word list. Your job is to figure out what the word is by guessing one letter at a time — or, if you're feeling confident, you can guess the entire word at once.
+
+You have **6 attempts** before the hangman is fully drawn and the game ends. Each incorrect guess brings the hangman one step closer to completion, so choose wisely.
+
+### Steps:
+1. Run the game (see below).
+2. You will be shown a series of blanks representing the letters of the hidden word.
+3. Type a single letter and press Enter to make a guess.
+4. If the letter is in the word, it will be revealed in the correct position(s).
+5. If the letter is not in the word, you will lose one of your 6 attempts.
+6. You can also try to guess the full word at any point — but an incorrect word guess also costs you an attempt.
+7. The game ends when you either guess the word correctly or run out of attempts.
+
+---
+
+## How to Run
+
+Make sure you have Python installed (Python 3 is recommended). Then, open a terminal or command prompt and navigate to the folder containing `hangman.py`.
+
+Run the following command:
+
+```
+python hangman.py
+```
+
+That should be all you need — there are no external libraries or dependencies required.
+
+---
+
+## Features
+
+- Randomly selects a word from a word bank each round
+- Displays a hangman diagram that updates with each incorrect guess
+- Accepts both single-letter guesses and full-word guesses
+- Validates input and lets you know if you have already guessed a letter
+- Option to play again at the end of each round
+
+---
+
+## File Structure
+
+```
+Hangman/
+│
+├── hangman.py        # Main game script
+└── README.md         # This file
+```
+
+---
+
+## Notes
+
+- The word list is currently small and built into the script. It could be expanded by editing the `word_list` variable in `hangman.py`.
+- All words are stored and compared in uppercase internally, but input is not case-sensitive.
+- This project was developed for educational purposes as part of a structured Python training programme.
