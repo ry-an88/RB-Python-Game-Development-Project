@@ -92,4 +92,3 @@ Hangman/
 - The word list is currently small and built into the script. It can be expanded by editing the `word_list` variable near the top of `hangman.py`.
 - All words are stored and compared in uppercase internally, but player input is not case-sensitive.
 - Statistics (wins, losses, win rate) are tracked using global counters and are only kept for the current session — they reset when the programme is restarted.
-- This project was developed for educational purposes as part of a structured Python training programme.
