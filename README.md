@@ -1,6 +1,10 @@
+# Rockborne: Python Game Development Project
+
+## @Author: Dip Raiyan | Cohort: 20
+
 # Hangman Game
 
-A simple command-line Hangman game written in Python. This was made as part of a Python game development project, with the aim of practising core programming concepts like functions, loops, and input validation.
+A simple command-line Hangman game written in Python. This was made as part of a Python game development project, with the aim of practising core programming concepts like functions, loops, input validation, and tracking game state.
 
 ---
 
@@ -18,20 +22,32 @@ You have **6 attempts** before the hangman is fully drawn and the game ends. Eac
 5. If the letter is not in the word, you will lose one of your 6 attempts.
 6. You can also try to guess the full word at any point — but an incorrect word guess also costs you an attempt.
 7. The game ends when you either guess the word correctly or run out of attempts.
+8. After each round, you will be asked if you want to play again.
+9. When you choose to stop, your session statistics will be displayed.
 
 ---
 
 ## How to Run
 
-Make sure you have Python installed (Python 3 is recommended). Then, open a terminal or command prompt and navigate to the folder containing `hangman.py`.
+Make sure you have Python installed (Python 3 is recommended). Then, open a terminal or command prompt and navigate to the project folder.
 
-Run the following command:
+### Command-Line Version
 
 ```
 python hangman.py
 ```
 
-That should be all you need — there are no external libraries or dependencies required.
+This runs the text-based version in your terminal.
+
+### GUI Version (Tkinter)
+
+```
+python hangman_gui.py
+```
+
+This opens a graphical window with clickable letter buttons, a drawn hangman figure, and a stats tracker. Tkinter comes bundled with Python, so there are no extra installations needed.
+
+There are no external libraries or dependencies required for either version — only built-in modules (`random` and `tkinter`) are used.
 
 ---
 
@@ -40,8 +56,19 @@ That should be all you need — there are no external libraries or dependencies 
 - Randomly selects a word from a word bank each round
 - Displays a hangman diagram that updates with each incorrect guess
 - Accepts both single-letter guesses and full-word guesses
-- Validates input and lets you know if you have already guessed a letter
-- Option to play again at the end of each round
+- Validates input and alerts you if you have already guessed a letter or word
+- Tracks wins, losses, and total games played across multiple rounds
+- Displays a statistics summary (end of session in CLI, live in GUI)
+- Option to play again after each round
+- **GUI version** with a dark-themed interface, clickable letter keyboard, and canvas-drawn hangman
+
+---
+
+## Game Flowchart
+
+The flowchart below shows the overall logic of the game:
+
+![Hangman Flowchart](flowchart.png)
 
 ---
 
@@ -50,7 +77,9 @@ That should be all you need — there are no external libraries or dependencies 
 ```
 Hangman/
 │
-├── hangman.py        # Main game script
+├── hangman.py        # Command-line game script
+├── hangman_gui.py    # GUI version using Tkinter
+├── flowchart.png     # Game logic flowchart
 └── README.md         # This file
 ```
 
@@ -58,6 +87,7 @@ Hangman/
 
 ## Notes
 
-- The word list is currently small and built into the script. It could be expanded by editing the `word_list` variable in `hangman.py`.
-- All words are stored and compared in uppercase internally, but input is not case-sensitive.
+- The word list is currently small and built into the script. It can be expanded by editing the `word_list` variable near the top of `hangman.py`.
+- All words are stored and compared in uppercase internally, but player input is not case-sensitive.
+- Statistics (wins, losses, win rate) are tracked using global counters and are only kept for the current session — they reset when the programme is restarted.
 - This project was developed for educational purposes as part of a structured Python training programme.
